@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Play Nitrome’s Mutiny online with a friend using a free, unofficial extension for Chrome and Edge. Invite a friend by link, see whose turn it is and save replays.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Join a 2-Player Mutiny Match">
+  <meta property="og:description" content="Click to launch Mutiny online with Netplay for Mutiny. Free extension for Chrome and Edge; no account required.">
+  <meta property="og:url" content="https://play.alexyorke.ca/mutiny/">
+  <meta property="og:image" content="https://play.alexyorke.ca/mutiny/turns.png">
+  <meta property="og:image:alt" content="Both players in the same Mutiny match, each with the extension panel showing turn prompts">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Join a 2-Player Mutiny Match">
+  <meta name="twitter:description" content="Click to launch Mutiny online with Netplay for Mutiny. Free extension for Chrome and Edge; no account required.">
+  <meta name="twitter:image" content="https://play.alexyorke.ca/mutiny/turns.png">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' chrome-extension:; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+  <link rel="icon" href="icon.png" type="image/png">
+  <title>Netplay for Mutiny – Play Nitrome’s Mutiny online with a friend</title>
+  <link rel="stylesheet" href="invite.css">
+  <script defer src="invite.js"></script>
+</head>
+<body>
+  <header><a href="./index.html"><img src="icon.png" alt="" width="32" height="32">Netplay for Mutiny</a><nav aria-label="Main"><a href="#play">How to play</a><a href="#help">Help</a><a href="#privacy">Privacy</a></nav></header>
+  <main>
+    <section id="room" hidden>
+      <img src="horizon.svg" width="360" height="112" alt="">
+      <h1>Join a match in Nitrome’s Mutiny</h1>
+      <p id="status" role="status">Checking for Netplay for Mutiny…</p>
+      <section id="invite" hidden>
+        <label for="code">Room code</label>
+        <input id="code" readonly spellcheck="false" dir="ltr">
+        <a id="install" class="button" href="https://chromewebstore.google.com/detail/netplay-for-mutiny/ngfgbdgalioffkfcdgpbfgkpaoganhje" rel="noopener noreferrer" target="_blank">Install Netplay for Mutiny</a>
+        <p class="note">Keep this tab open. Return after installing to continue with this code. Both players need version <strong id="version" dir="ltr"></strong>.</p>
+        <a id="continue">Already installed? Open Mutiny on Nitrome</a>
+      </section>
+    </section>
+    <noscript>To accept an invite, paste this page’s address into Join a Game in the extension.</noscript>
+    <div id="product">
+      <section class="hero">
+        <div>
+          <p class="eyebrow">Free extension for Chrome and Edge</p>
+          <h1>Play Nitrome’s Mutiny online.</h1>
+          <p>Share a link with a friend or find a public room. Each player gets a side panel with turn reminders, the score and replay controls. No account required.</p>
+          <a class="button" href="https://chromewebstore.google.com/detail/netplay-for-mutiny/ngfgbdgalioffkfcdgpbfgkpaoganhje" rel="noreferrer">Get it on the Chrome Web Store</a>
+          <a class="game" href="https://www.nitrome.com/html5-games/mutiny/" rel="noreferrer">Already installed? Open Mutiny</a>
+        </div>
+        <figure>
+          <a href="turns.png"><img src="turns.png" alt="Enlarge both views of the same Mutiny match with the extension’s turn prompts and score" width="1280" height="800"></a>
+          <figcaption>Each player opens the original game on Nitrome in their own browser.</figcaption>
+        </figure>
+      </section>
+      <section id="play">
+        <h2>From an invite to your first turn</h2>
+        <ol>
+          <li><strong>Open the game</strong>Both players install the same version, open Mutiny on Nitrome and click the extension icon.</li>
+          <li><strong>Start a private room</strong>Choose Host a Game, then Private game. Copy the link and share it directly with your friend.</li>
+          <li><strong>Choose a level</strong>Your friend opens the link and clicks Join. If you shared a code, they can choose Join a Game, paste the code and click Join. The extension selects 2 Players automatically. The host chooses a level. Both players must keep their match windows open while playing.</li>
+        </ol>
+      </section>
+      <section id="help">
+        <h2>Troubleshooting</h2>
+        <details><summary>The invitation opened the game but I can’t join</summary><p>Open Netplay from the toolbar, choose Join a Game and paste the original link or the full room code. If the host left, ask for a fresh link. Compare the version numbers at the top of both side panels.</p></details>
+        <details><summary>The game looks paused</summary><p>Room ready means the host is waiting for a second player. Copy the code in the side panel. Back cancels setup. Once both players connect, the host picks a level.</p></details>
+        <details><summary>I can’t find a public game</summary><p>Someone must be hosting a compatible public game. Try a private room with a friend. If discovery is blocked, enable manual invite and reply codes in Settings on both devices.</p></details>
+        <details><summary>We disconnected or went out of sync</summary><p>Keep the game tabs and panels open while Netplay tries to reconnect. If the match stops, check both versions, reload both tabs and create a fresh room. If your network blocks all routes, try another connection.</p></details>
+        <details><summary>How do I report a problem?</summary><p>Use the developer contact on the <a href="https://chromewebstore.google.com/detail/netplay-for-mutiny/ngfgbdgalioffkfcdgpbfgkpaoganhje" rel="noreferrer">store listing</a>. Include your browser, OS, both extension versions and steps to reproduce. Preview any diagnostics first. Leave out links, codes, addresses and personal information.</p></details>
+      </section>
+      <section id="privacy">
+        <h2>Privacy and connections</h2>
+        <p>No account is required. You can save a replay yourself. A private room stays out of the public listing. Anyone with the link can try to join. Treat it like a password.</p>
+        <p>Google Analytics is off by default. If enabled, Cloudflare forwards a random installation ID, panel opens and successful connections to Google Analytics. You can separately share gameplay diagnostics. Turn off sharing in Settings to delete the ID. This site has no analytics.</p>
+        <p>Players connect directly when possible. Your opponent may see your IP address. Nostr relays and Cloudflare help players connect. Encrypted game traffic can use relays. The game and its advertising run on Nitrome.</p>
+        <p><a href="support.html">Support guide</a> · <a href="changes.html">Release notes</a></p>
+      </section>
+    </div>
+  </main>
+  <footer>
+    <p>Mutiny and its trademarks belong to Nitrome Limited.</p>
+    <p>Netplay for Mutiny is an independently developed, unofficial fan project. It is not affiliated with, endorsed by, sponsored by, or authorized by Nitrome Limited or Poki.</p>
+    <p>All rights to Mutiny and Nitrome, including their names, logos, artwork and game assets, remain with their respective owners. The extension includes no game files. Each player opens the official game on nitrome.com.</p>
+    <p><a href="privacy.html">Full privacy notice</a> · <a href="terms.html">Warranty and liability</a></p>
+  </footer>
+</body>
+</html>

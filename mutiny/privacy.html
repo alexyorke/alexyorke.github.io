@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Join a 2-Player Mutiny Match">
+  <meta property="og:description" content="Click to launch Mutiny online with Netplay for Mutiny. Free extension for Chrome and Edge; no account required.">
+  <meta property="og:url" content="https://play.alexyorke.ca/mutiny/">
+  <meta property="og:image" content="https://play.alexyorke.ca/mutiny/turns.png">
+  <meta property="og:image:alt" content="Both players in the same Mutiny match, each with the extension panel showing turn prompts">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Join a 2-Player Mutiny Match">
+  <meta name="twitter:description" content="Click to launch Mutiny online with Netplay for Mutiny. Free extension for Chrome and Edge; no account required.">
+  <meta name="twitter:image" content="https://play.alexyorke.ca/mutiny/turns.png">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' chrome-extension:; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+  <link rel="icon" href="icon.png" type="image/png">
+  <title>Netplay for Mutiny • Privacy and connections</title>
+  <link rel="stylesheet" href="invite.css">
+  
+</head>
+<body>
+  <header><a href="./index.html"><img src="icon.png" alt="" width="32" height="32">Netplay for Mutiny</a><nav aria-label="Main"><a href="./index.html#play">How to play</a><a href="./index.html#help">Help</a><a href="./index.html#privacy">Privacy</a></nav></header>
+  <main><article><h1>Netplay for Mutiny • Privacy and connections</h1><p>Applies to version 1.0.36
+
+The extension has no accounts, advertising or review prompts.
+Optional Google Analytics is off by default.
+Optional gameplay diagnostics are also off by default. Panel session recording
+to rrweb Cloud is suspended in this release and cannot be enabled. Gameplay
+replays are still available as described below.
+Opening Settings or the home panel does not start matchmaking. The game,
+its ads and website consent controls belong to Nitrome and its providers.
+
+On this device
+
+While setting up, the game tab can hold the current Host or Join form,
+a series choice or a room code in extension memory. Back, connecting,
+resetting settings or leaving the game tab's page discards that draft.
+The separate match window also keeps its setup draft in browser session
+storage so that it can be restored after a reload. Connecting or resetting
+settings clears it. Session storage is cleared when the browser shuts down.
+This does not remove a link
+already present in browser history or copied to the clipboard.
+
+Settings, a nickname and the editor draft stay in the extension's local storage.
+Saved maps and their recovery copies are held in the extension's IndexedDB
+storage. A match shares your chosen nickname and selected map with
+other participants. Spectators can see gameplay and may receive a live
+video preview of the game canvas while catching up. The preview captures
+only the game canvas. It does not use your camera, microphone or desktop.
+Only share invitations with
+people you trust. Replays and diagnostics are exported when you request them.
+During a match the host temporarily stores compressed replay frames in
+the extension's local IndexedDB for spectators and replay downloads.
+Starting a new round or closing the controller clears this storage.
+After a crash the extension attempts cleanup at the next browser startup.
+Testing a TURN broker requests credentials from the selected Worker.
+Reports include setup time (including the host's wait), confirmed and
+disputed round counts, transport and performance counters. They omit
+room codes, IP addresses, nicknames and raw error text.
+Preview a report before sharing it. Support reports are never sent automatically.
+
+Settings → Delete extension data clears local settings and drafts, the saved-map
+library and its recovery copies, session server settings, and stored invitation
+drafts. It also attempts to clear invitation drafts in open game tabs; a page
+that cannot be reached may retain one. Active match archives, per-page session
+storage and pending update information may remain; open extension pages can
+also recreate data. Close active matches and editors first. Extension storage
+requests already issued cannot be cancelled.
+It cannot erase downloads, copies held by other players, public broadcasts or
+site data. Upgrading removes obsolete local analytics preferences
+and identifiers. Resetting settings also revokes any older panel session
+recording preference. It cannot retract information previously sent to outside
+services.
+
+Optional usage analytics and gameplay diagnostics
+
+Settings → Share optional usage analytics lets you help measure whether
+players who open the panel can connect. This choice never affects play.
+Both sharing switches are off by default. Turning on either one first
+checks availability with the Cloudflare Worker. That check contains no
+installation ID and sends no event to Google. If the service is unavailable,
+the switch stays off.
+
+If enabled, the extension saves a random installation ID locally. When
+the side panel loads or a multiplayer connection succeeds, the extension
+sends that ID and the event name to the Worker. Cloudflare receives your
+IP address and uses it for rate limiting. The Worker forwards the ID and
+event to Google Analytics without forwarding your IP address, browser
+headers or cookies. Google can associate events from the same installation.
+
+Also share gameplay diagnostics is a separate choice. It requires usage
+analytics. If you enable it, the side panel uses the same ID and Worker
+to send extra events to Google Analytics to help identify multiplayer
+problems. These reports include the extension version, host or guest role,
+room search and setup times, connection type, retries and recovery,
+round results, turn counts and durations, rematches and score disagreements.
+They include performance summaries about once a minute during play and
+when a round or session ends. These cover frame and checkpoint counts,
+step times, network delays, waits, automatic passes and counts of ignored
+inputs. Voice matches can report tone mode, transmission and retry counts
+and confirmation times. Stop reports include the stage, error category,
+last game operation and duration, and whether cleanup succeeded.
+
+Neither option sends browsing history, links, room or invite codes, names,
+chat, maps, input events, replays, microphone audio, device IDs, raw errors
+or the local support report. Advertising use is disabled for these events.
+Turning off gameplay diagnostics discards queued diagnostics and leaves
+basic usage analytics on. Enabling diagnostics applies to future attempts.
+
+Turn off usage analytics or reset settings to delete the ID and stop both.
+Enabling it again creates a new ID. Previously received events are subject
+to the Analytics property's retention settings. For privacy questions or
+deletion requests, contact the developer through the extension listing.
+
+Panel session recordings
+
+Version 1.0.36 does not record panel or match-window sessions or contact
+rrweb Cloud, regardless of previously saved recording preferences. The recorder
+implementation is retained for future review and is unavailable in Settings.
+For questions about any recordings sent by an earlier development build or
+for deletion requests, contact the developer through the store listing.
+
+Optional voice-call mode
+
+Only the experimental “Voice codes” feature asks for microphone access.
+Enable microphone opens the default input briefly to list devices, then
+releases it. Hosting or joining a voice match opens your chosen input to
+decode tones locally. You can change devices during play. Leave Game or
+close the panel to stop listening. The browser may remember your permission.
+
+The extension does not record, store or upload microphone audio or device
+IDs. It plays audible tones containing game inputs, acknowledgments and
+state checks through the selected output. The V code authenticates the
+messages. The moves are audible and not encrypted. Anyone within earshot
+or on the call may hear or decode them. Share a fresh code privately.
+Your phone or calling app handles the call under its own privacy policy.
+
+Who receives network data
+
+• Invite links can open directly on Nitrome or through an invitation page
+  on GitHub Pages. The code is in the URL fragment. HTTP requests omit the
+  fragment, but scripts on the page can read it. Treat the entire link as
+  private. Anyone with a valid code can attempt to join.
+• Hosting or joining with a short code exchanges encrypted setup messages
+  through Nostr, a Cloudflare HTTPS service and, when setup remains open,
+  public MQTT brokers. Private rooms are unlisted.
+  The code protects setup details. In a public room the code and a generated
+  pirate name are deliberately public. Browsing public rooms or community
+  maps contacts Nostr relays. Sharing a map publishes its layout and name.
+  Rating a map shares the map code and rating publicly. Relays and readers
+  can keep copies even after a listing disappears.
+• Discovery starts with three Nostr relays and adds up to three more every
+  five seconds, up to 14 defaults plus two custom relays. The extension
+  temporarily deprioritizes relays that fail.
+  You can choose up to two secure WebSocket addresses in Connection details.
+  These are tried first for room discovery and recovery.
+  Those operators also receive your IP address, timing and encrypted setup
+  messages. Public listings remain public. No gameplay goes through Nostr.
+• If setup is still open after five seconds, the extension can also contact
+  the public MQTT brokers at broker.emqx.io and broker.hivemq.com to exchange
+  encrypted setup messages. Their operators receive your IP address, timing,
+  a derived room topic and encrypted messages. Messages are published without
+  MQTT retention, but brokers or other subscribers may keep copies. These are
+  public test services with no guaranteed availability. No gameplay goes
+  through MQTT.
+• Manual invite and reply codes skip matchmaking. They can contain network
+  addresses. Both automatic and manual connections can contact Google,
+  Cloudflare, Nextcloud, Twilio and Baton STUN servers, which receive your
+  IP address, and request TURN credentials from Cloudflare.
+  If you configure a custom TURN broker, it also receives your IP address.
+  When automatic TURN is on, the default Cloudflare broker can be contacted
+  alongside the custom broker. Each broker supplies TURN servers that can
+  relay your encrypted traffic.
+  Automatic TURN is on by default. Turning it off stops automatic TURN
+  credential requests for matches, reconnects and spectators. It does not
+  disable manually configured servers, room discovery or other relays.
+  If a short-code connection drops, both players may exchange fresh WebRTC
+  details over a separate encrypted room to restore the existing channel.
+  Direct WebRTC connections can reveal your IP address to the other player
+  or a connected spectator. A private room limits discovery but does not
+  hide your IP address from someone you connect to directly.
+• WebRTC encrypts direct and TURN traffic. Short-code matches can also use
+  an encrypted WebSocket or HTTPS relay at Cloudflare. If a manual match
+  loses WebRTC, compatible extensions automatically try this relay without
+  contacting Nostr, even if automatic TURN is off. Both browsers use a
+  secret exchanged during the match to reconnect and resend missing data.
+  The game stays in memory in the open tabs. The relay handles
+  encrypted game data and can see timing and traffic volume. Cloudflare uses
+  IP-based counters to limit abuse. Network providers receive IP addresses
+  and may keep logs under their own policies. An optional self-hosted server
+  is operated separately and may see game messages. Use a server you trust.
+
+Settings → Privacy and connections lists the default relay addresses.
+
+Custom TURN and self-hosted server addresses, usernames, passwords and
+host tokens use the extension's session storage. They apply across game
+panels in the same browser profile until the browser session ends.
+Resetting settings or turning off advanced panel controls clears them.
+Host tokens are sent to the configured server and excluded from invite codes.
+The extension needs game-site access to connect to the embedded Poki game.
+The side panel follows the selected tab to show the appropriate controls.
+The extension does not collect browsing history or change browser settings.
+Use the store listing's developer contact for privacy questions.
+
+Netplay for Mutiny uses information from Google APIs only to provide
+and improve the multiplayer features described here and follows the
+Chrome Web Store User Data Policy, including its Limited Use requirements.</p></article></main><footer>
+    <p>Mutiny and its trademarks belong to Nitrome Limited.</p>
+    <p>Netplay for Mutiny is an independently developed, unofficial fan project. It is not affiliated with, endorsed by, sponsored by, or authorized by Nitrome Limited or Poki.</p>
+    <p>All rights to Mutiny and Nitrome, including their names, logos, artwork and game assets, remain with their respective owners. The extension includes no game files. Each player opens the official game on nitrome.com.</p>
+    </footer></body></html>

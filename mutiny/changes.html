@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Join a 2-Player Mutiny Match">
+  <meta property="og:description" content="Click to launch Mutiny online with Netplay for Mutiny. Free extension for Chrome and Edge; no account required.">
+  <meta property="og:url" content="https://play.alexyorke.ca/mutiny/">
+  <meta property="og:image" content="https://play.alexyorke.ca/mutiny/turns.png">
+  <meta property="og:image:alt" content="Both players in the same Mutiny match, each with the extension panel showing turn prompts">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Join a 2-Player Mutiny Match">
+  <meta name="twitter:description" content="Click to launch Mutiny online with Netplay for Mutiny. Free extension for Chrome and Edge; no account required.">
+  <meta name="twitter:image" content="https://play.alexyorke.ca/mutiny/turns.png">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' chrome-extension:; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+  <link rel="icon" href="icon.png" type="image/png">
+  <title>Netplay for Mutiny • Release notes</title>
+  <link rel="stylesheet" href="invite.css">
+  
+</head>
+<body>
+  <header><a href="./index.html"><img src="icon.png" alt="" width="32" height="32">Netplay for Mutiny</a><nav aria-label="Main"><a href="./index.html#play">How to play</a><a href="./index.html#help">Help</a><a href="./index.html#privacy">Privacy</a></nav></header>
+  <main><article><h1>Netplay for Mutiny • Release notes</h1><p>1.0.36 • Unreleased
+
+Panel session recording to rrweb Cloud is suspended for this release. Usage analytics and gameplay diagnostics remain off by default and have separate consent settings. Players can still save and watch gameplay replays.
+
+A small dismissible multiplayer prompt on the Mutiny game page opens the extension sidebar when it is closed.
+
+Music, sound effects, steady camera and turn alerts now stay saved across panel reloads and apply to rematches and new games. Muted audio remembers its previous level.
+
+After a scored round ends, both players must agree to a rematch in the multiplayer panel. The game's Restart Level and exit controls can no longer bypass round scoring.
+
+The Chrome Web Store rating and sharing link now appears beside Accessibility settings in the panel footer.
+
+Settings and saved-map changes now wait for an earlier reset to finish across extension windows. If a server-settings write cannot be confirmed, the extension asks you to restart the browser before trying again.
+
+When imported XML could describe either an unnamed map or one named `custom`, the map picker asks which name to use before hosting.
+
+If public discovery disconnects while Quick Play is focused, focus returns to Back.
+
+The custom-map picker can retry a temporarily unavailable library, and cancelling an import no longer leaves it stuck.
+
+Invalid map links and damaged map libraries now show a useful error without overwriting the saved library.
+
+An interrupted automatic connection stops when neither a direct connection nor its relay can complete. Custom-map playtest confirms that the map hook was installed before starting.
+
+The remaining player sees a departure notice even when a game-frame send fails at the same time. After confirmed cleanup, Play Again is available. Version-tagged room codes from the previous format prompt players to use matching versions.
+
+Network, recording, audio and setup cleanup now handle more interrupted or failed operations. Closing a replay or switching voice devices during cleanup releases the previous session safely.
+
+The menu turn indicator adapts when the game viewport changes size. Older setup feedback cannot override a newer match-window choice.
+
+Interrupted setup and preview failures now release their listeners, clocks, connections and overlays more reliably.
+
+Input feedback failures no longer prevent key or pointer releases from reaching the match. If steady aim cannot be checked, the match stops instead of sending an uncertain input.
+
+Prepared custom maps retain their validated contents even if the original sketch is changed later.
+
+If a panel section or editor dialog fails to render, it can be retried while other controls remain available.
+
+Voice capture handles audio blocks of varying sizes, and a failed modem startup releases its audio context.
+
+Quick Play no longer overrides a later choice of public room while game setup is busy.
+
+Replay completion cannot schedule an extra frame while the game is still stopping.
+
+Delayed room signaling keeps the newest connection response available to fallback relays.
+
+The editor hides its overview indicator when the map is outside the viewport.
+
+Interrupted game-bridge startup and failed recording downloads release their resources.
+
+Editing a map while sharing it no longer displays an outdated link or success message.
+
+Manual invitation-copy labels follow the current language, including after a language change.
+
+Closing voice setup now releases pending audio work and ignores failures from an older call.
+
+Voice setup errors follow the current language when the panel is rerendered.
+
+Switching editor dialogs prevents an earlier file read from replacing the current draft.
+
+Turn indicators follow the current language, including their countdowns.
+
+Closing the editor prevents a pending share from reopening its dialog.
+
+Closing the editor during a paint stroke preserves the change in undo history.
+
+Connection test results and recording warnings follow the current language.
+
+Lobby host errors follow the current language.
+
+Closing the editor cancels a pending file import before it can replace the draft.
+
+Replay and spectator progress, and editor error messages, follow the current language.
+
+Replay and spectator errors follow the current language, and a blocked draft storage setting no longer interrupts the editor.
+
+The editor's symmetry summary follows the current language.
+
+Match player labels, results and reactions use the current language while preserving chosen names.
+
+Pending updates continue to wait for an open game view even if Chrome does not provide its document ID.
+
+Relay connections reject oversized messages before sending, and long sessions retain their final diagnostic report.
+
+Room setup can also exchange encrypted connection details through public MQTT brokers when setup remains open.
+
+Custom HTTPS TURN brokers can run outside Cloudflare. When automatic TURN is on, connections can use credentials from either the custom or default broker.
+
+Spectator connections now use the session's custom TURN settings, including self-hosted servers.
+
+Room discovery can try more Nostr relays, opening fallbacks gradually.
+
+Connections can use additional STUN providers to discover network paths.
+
+Room setup gives TURN relay candidates more time to arrive, including on restrictive networks. When TURN is configured, gathering may take up to five seconds.
+
+Editing an invitation or leaving a setup screen now cancels pending clipboard and connection feedback. Camera controls recover from failed changes, and rematches ignore delayed memory warnings from the previous round.
+
+Opening Watch now takes priority over an older saved lobby screen. Manual and voice connection shortcuts focus the requested controls once they are visible.
+
+Server settings can retry a failed load. Changing the TURN broker clears the previous server's test result. Update checks now show progress and clear their results when the warning closes.
+
+Host, Join, manual connections and voice codes now open a separate match window. Keep that window open until you leave.
+
+Long games continue past three hours. Replay frames are compressed locally. If the recording fills, the recorded portion stays available for download and viewers who are caught up can keep watching.
+
+Connection recovery now retries for up to 90 seconds per outage. Settings can test a custom workers.dev TURN broker. The test requests credentials without joining a room.
+
+Fixed a sync failure when players received different video ad requests as a level opened. The game still checks each player's simulation and random calls.
+
+Both players and spectators need 1.0.36. Replays with the current recording format and simulation revision remain playable.
+
+The version number now appears beside the title at the top of the side panel.
+
+New room and voice codes avoid lookalike characters. The last group has five characters. Both players need the current build.
+
+1.0.34 • Unreleased
+
+Private rooms retry lost connection messages and check an encrypted relay while a slow direct connection is still trying. Both players agree on a single route before play starts. The panel shows retry progress and connection quality. Interrupted games can try a second recovery route.
+
+Frame buffering adapts to recent network conditions. Guest aiming and keyboard camera movement provide earlier visual feedback.
+
+Both players and spectators need 1.0.34. Earlier replays require the version that recorded them.
+
+1.0.33 • Unreleased
+
+• The host greets the guest first to prevent connection failures on slower networks.
+• Room discovery now waits up to 32 seconds. The handshake and first game frame each have up to 45 seconds.
+• Private rooms send HTTPS replies sooner. A failed handshake no longer automatically triggers a version warning.
+
+Both players and spectators need 1.0.33. Earlier replays require the version that recorded them.
+
+1.0.32
+
+• The side panel uses less processing time while idle. Multiplayer frames are paced more evenly.
+• Moving the mouse while reconnecting is less likely to interrupt a match.
+• Leaving a game over a relay now gives the other player time to receive the notice.
+• Back cancels pending setup. Changing game tabs clears the previous tab’s spectator code and custom map.
+• Tab and Shift+Tab can move focus out of the game. Hiding the tab releases held camera keys.
+• The replay player checks mouse presses and releases before starting playback.
+
+Both players and spectators need 1.0.32. Replays from 1.0.31 require that version.
+
+1.0.31
+
+• Private links can include installation steps. Public games have their own lobby.
+• A waiting screen shows when a room is ready. Back cancels preparation.
+• Reopening the panel on the same tab restores unfinished Host or Join setup.
+• Set music and effects separately, or use the in-game mute buttons.
+• Both players confirm results, including draws, before scores change.
+• Custom maps are experimental and off by default for both players.
+• The new harbor artwork respects reduced motion and accessibility settings.
+• Mutiny stays in its original place on Nitrome during solo and multiplayer play. Netplay leaves the site's ads and cookie choices alone.
+• The installed version appears in the side panel footer.
+• Settings → About Netplay for Mutiny explains the project's independence, game ownership, warranty and licenses.
+• Optional Google Analytics is off by default. It uses a Cloudflare Worker and requires no Google host permission. Previous opt-ins do not carry over.
+• Settings includes local privacy information, help and release notes.
+• Reset to defaults asks before deleting settings, saved maps and drafts.
+• Experimental motion smoothing remains off by default.
+• Diagnostics and connection recovery include clearer next steps.
+
+Known limits
+
+Public browsing needs reachable relays. A blocked network, a closed game
+tab or an incompatible game update can interrupt a match. Automatic recovery
+is limited to supported connections. Prefer matching extension releases.</p></article></main><footer>
+    <p>Mutiny and its trademarks belong to Nitrome Limited.</p>
+    <p>Netplay for Mutiny is an independently developed, unofficial fan project. It is not affiliated with, endorsed by, sponsored by, or authorized by Nitrome Limited or Poki.</p>
+    <p>All rights to Mutiny and Nitrome, including their names, logos, artwork and game assets, remain with their respective owners. The extension includes no game files. Each player opens the official game on nitrome.com.</p>
+    </footer></body></html>
