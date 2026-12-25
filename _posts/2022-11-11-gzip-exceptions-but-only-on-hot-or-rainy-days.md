@@ -4,8 +4,6 @@ date: 2022-11-11
 description: "A debugging story about a mysterious C# gzip decompression exception and what actually caused it, with investigation steps and lessons learned."
 ---
 
-Want to get notified when part two (extended version) releases? Sign up to the mailing list here: http://eepurl.com/idzoGv
-
 It was a hot summer day inside my apartment. At least not for long. I just got an air conditioner from my landlord and it was time to fire it up.
 
 *A few weeks later*

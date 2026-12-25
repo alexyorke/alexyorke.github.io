@@ -21,6 +21,41 @@ permalink: /
 
 <section class="section-heading">
   <div>
+    <p class="eyebrow">Things I've built</p>
+    <h2>Selected projects</h2>
+  </div>
+  <a class="text-link" href="{{ site.profiles.github }}">More on GitHub</a>
+</section>
+
+<div class="home-post-list">
+  <article class="home-post-item">
+    <p class="post-card-meta">C# &middot; Z3</p>
+    <h3><a href="https://github.com/alexyorke/SharpProof">SharpProof</a></h3>
+    <p>Checks C# contracts at build time. An SMT solver proves them or finds inputs that break them.</p>
+    <a class="text-link" href="https://github.com/alexyorke/SharpProof">View the code</a>
+  </article>
+  <article class="home-post-item">
+    <p class="post-card-meta">Python &middot; Audio synthesis</p>
+    <h3><a href="https://alexyorke.github.io/clatterdrive/">ClatterDrive</a></h3>
+    <p>Gives an ordinary folder the timing and sound of a mechanical hard drive. Every sound is synthesized.</p>
+    <a class="text-link" href="https://alexyorke.github.io/clatterdrive/">Listen in your browser</a>
+  </article>
+  <article class="home-post-item">
+    <p class="post-card-meta">Python &middot; Fuzz testing</p>
+    <h3><a href="https://github.com/alexyorke/butter-fingers">butter-fingers</a></h3>
+    <p>A keyboard-typo generator, cited in NLP research including NL-Augmenter and the GEM benchmark.</p>
+    <a class="text-link" href="https://github.com/alexyorke/butter-fingers">View the code</a>
+  </article>
+  <article class="home-post-item">
+    <p class="post-card-meta">TypeScript &middot; Python notebooks</p>
+    <h3><a href="https://github.com/alexyorke/branch-pad">branch-pad</a></h3>
+    <p>An interactive Python notebook environment for exploring multiple branches of code execution.</p>
+    <a class="text-link" href="https://alexyorke.github.io/branch-pad/">Try the demo</a>
+  </article>
+</div>
+
+<section class="section-heading">
+  <div>
     <p class="eyebrow">Recent writing</p>
     <h2>Latest posts</h2>
   </div>
